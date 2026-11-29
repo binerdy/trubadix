@@ -94,3 +94,7 @@ dotnet_diagnostic.RS0030.severity = none
 # The day search keeps its state in flat arrays so the branching loops allocate nothing (technical spec 3.1).
 [src/Trubadix.Core/Planning/{DayModel,DayState,DayCost,DaySearch,DayPolish,CourseAllocation}.cs]
 dotnet_diagnostic.CA1819.severity = none
+
+# OpenXml builds documents through params-array constructors and Append overloads; every call matches S3220.
+[src/Trubadix.Infrastructure/Export/**.cs]
+dotnet_diagnostic.S3220.severity = none
