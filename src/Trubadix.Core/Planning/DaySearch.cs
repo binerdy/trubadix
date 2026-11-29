@@ -12,6 +12,7 @@ internal sealed class DaySearch
     private readonly int budget;
     private readonly bool collapseEmptySessions;
     private readonly int upperBound;
+    private double shuffleChance;
     private int steps;
     private bool aborted;
     private int[] best;
@@ -32,6 +33,8 @@ internal sealed class DaySearch
 
     public int[] Run(bool firstSeed)
     {
+        // Later seeds sometimes ignore the fullest-session-first order, otherwise every seed builds the same grouping.
+        this.shuffleChance = firstSeed ? 0 : 0.35;
         foreach (var u in Enumerable.Range(0, this.model.Units).Where(this.model.IsPinned))
         {
             this.state.Place(u, this.model.PinnedSession[u]);
@@ -193,6 +196,15 @@ internal sealed class DaySearch
             : this.sessionJitter[a].CompareTo(this.sessionJitter[b]));
         empty.Sort((a, b) => this.sessionJitter[a].CompareTo(this.sessionJitter[b]));
         occupied.AddRange(empty);
+        if (this.shuffleChance > 0 && this.random.NextDouble() < this.shuffleChance)
+        {
+            for (var i = occupied.Count - 1; i > 0; i--)
+            {
+                var j = this.random.Next(i + 1);
+                (occupied[i], occupied[j]) = (occupied[j], occupied[i]);
+            }
+        }
+
         return occupied;
     }
 

@@ -18,16 +18,23 @@ public static class DaySolver
             i => raw[i] = new DaySearch(model, seeds[i]).Run(firstSeed: i == 0));
 
         var scorer = new DayPolish(model);
-        var shortlist = Deduplicate(model, raw.Select(a => (Assignment: a, scorer.Evaluate(a).Cost)))
-            .Take(PolishedCandidates)
-            .ToList();
+        var candidates = Deduplicate(model, raw.Select(a => (Assignment: a, scorer.Evaluate(a).Cost))).ToList();
 
-        var polished = new int[shortlist.Count][];
-        Parallel.For(
-            0,
-            shortlist.Count,
-            new ParallelOptions { CancellationToken = cancellationToken },
-            i => polished[i] = new DayPolish(model).Improve(shortlist[i].Assignment));
+        // Polished candidates often converge on the same schedule; keep polishing further distinct ones until enough differ.
+        var polished = new List<int[]>();
+        var distinct = 0;
+        for (var start = 0; start < candidates.Count && distinct < request.Options.MaxSuggestions; start += PolishedCandidates)
+        {
+            var batch = candidates.Skip(start).Take(PolishedCandidates).ToList();
+            var results = new int[batch.Count][];
+            Parallel.For(
+                0,
+                batch.Count,
+                new ParallelOptions { CancellationToken = cancellationToken },
+                i => results[i] = new DayPolish(model).Improve(batch[i].Assignment));
+            polished.AddRange(results);
+            distinct = Deduplicate(model, polished.Select(a => (Assignment: a, scorer.Evaluate(a).Cost))).Count();
+        }
 
         var finals = Deduplicate(model, polished.Select(a => (Assignment: a, scorer.Evaluate(a).Cost)))
             .Take(request.Options.MaxSuggestions)
