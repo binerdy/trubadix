@@ -1,0 +1,32 @@
+<UserControl x:Class="Trubadix.App.Views.SeatRowView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="using:Trubadix.App.Converters">
+  <UserControl.Resources>
+    <converters:HexBrushConverter x:Key="Fill" />
+    <converters:HexBrushConverter x:Key="Ink" Ink="True" />
+    <converters:VisibleWhenConverter x:Key="Visible" />
+  </UserControl.Resources>
+  <Grid ColumnSpacing="8" Padding="0,2">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="220" />
+      <ColumnDefinition Width="170" />
+      <ColumnDefinition Width="90" />
+      <ColumnDefinition Width="90" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <CheckBox IsChecked="{x:Bind Row.IsAssigned, Mode=TwoWay}" MinWidth="0">
+      <Border Style="{StaticResource ChipStyle}" Margin="0" Background="{x:Bind Row.Color, Converter={StaticResource Fill}}">
+        <TextBlock Text="{x:Bind Row.Label}" Foreground="{x:Bind Row.Color, Converter={StaticResource Ink}}" TextTrimming="CharacterEllipsis" />
+      </Border>
+    </CheckBox>
+    <ComboBox Grid.Column="1" x:Uid="InstrumentBox" HorizontalAlignment="Stretch" ItemsSource="{x:Bind Row.InstrumentNames}"
+              SelectedIndex="{x:Bind Row.InstrumentIndex, Mode=TwoWay}" IsEnabled="{x:Bind Row.IsAssigned, Mode=OneWay}" />
+    <NumberBox Grid.Column="2" x:Uid="SectionBox" Minimum="1" Maximum="99" SpinButtonPlacementMode="Hidden"
+               Value="{x:Bind Row.Section, Mode=TwoWay}" IsEnabled="{x:Bind Row.IsAssigned, Mode=OneWay}" />
+    <NumberBox Grid.Column="3" x:Uid="PositionBox" Minimum="1" Maximum="99" SpinButtonPlacementMode="Hidden"
+               Value="{x:Bind Row.Position, Mode=TwoWay}" IsEnabled="{x:Bind Row.IsAssigned, Mode=OneWay}" />
+    <TextBlock Grid.Column="4" Text="{x:Bind Row.Error, Mode=OneWay}" Foreground="{ThemeResource WarningBrush}" VerticalAlignment="Center"
+               TextWrapping="Wrap" Visibility="{x:Bind Row.Error, Mode=OneWay, Converter={StaticResource Visible}}" />
+  </Grid>
+</UserControl>

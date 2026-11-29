@@ -13,8 +13,8 @@ Trubadix follows the stack and conventions of Idefix and Otis, with one addition
 | --- | --- |
 | Runtime | .NET 11 (`global.json` pins 11.0.100), C# latest, nullable on. .NET 11 is STS and supported until November 2028 under the 24-month policy; plan the move to .NET 12 LTS before then. |
 | UI | Uno Platform 7 (`Uno.Sdk`, latest 7.0 service release — the first 7.0 packages were built against .NET 11 RCs), single project, MVVM with CommunityToolkit.Mvvm, `x:Bind`, Inter font |
-| Targets | `net11.0-windows10.0.26100` (Windows App SDK) with `TargetPlatformMinVersion` 10.0.17763.0 — the TFM version only sets the API surface, the min version keeps Windows 10 1809+ running (G-2) — and `net11.0-desktop` (Skia desktop head) for macOS, `osx-arm64` and `osx-x64`. Idefix and Otis only ship the Windows head; the desktop head is new here. |
-| Graphics | SkiaSharp for the timelines and the pixel-art startup animation (as Idefix draws its celestial background) |
+| Targets | `net11.0-desktop` (Uno Skia desktop head) on both Windows and macOS: one renderer and one code path, so what is tested on Windows is what Mac users see. Published per runtime: `win-x64`, `osx-arm64`, `osx-x64`. This deliberately differs from Idefix and Otis, which ship the Windows App SDK head. |
+| Graphics | Plain XAML shapes: the timelines are coloured borders and the pixel-art startup animation is a grid of rectangles, so no SkiaSharp dependency is needed |
 | Excel | DocumentFormat.OpenXml (already used in Idefix; chosen over ClosedXML for stack consistency) |
 | Solver | Own solver in `Trubadix.Core`, no third-party dependency |
 | Installer / updates | Velopack, published to GitHub Releases |
@@ -604,7 +604,7 @@ Requirements the core does not answer, and where they live:
 | P-3 | App-level dirty tracking; a save/discard/cancel prompt before closing, opening another project, or starting a new one. |
 | A-1, A-2 | Paste parser: one name per line, trimmed, duplicates skipped case-insensitively. Display lists sort by name with the current culture; file output stays ordinal by id. |
 | G-3 | `.resw` resources with `x:Uid`; cultures `en-GB` (default and fallback) and `de-CH`. Dates, times and numbers use the active culture in the UI and Excel; the project file stays culture-invariant (ISO dates, `HH:mm`). Should — follows the first release. |
-| G-6 | Reduced motion behind the platform interface: Windows `UISettings.AnimationsEnabled`, macOS `accessibilityDisplayShouldReduceMotion`. A click skips the animation; the artwork is original. |
+| G-6 | Reduced motion behind the platform interface: Windows `SystemParametersInfo(SPI_GETCLIENTAREAANIMATION)`, macOS `defaults read com.apple.universalaccess reduceMotion`. A click skips the animation; the artwork is original. |
 | C-8 | Automatic piece colours in `Trubadix.Core`: candidates are pastel colours in OKLCH with fixed lightness and chroma (light enough for dark text, C-6) at evenly spaced hues; beyond about 12 pieces a second, slightly darker lightness level doubles the candidates. A new piece takes the candidate with the largest smallest OKLab distance to all existing piece colours, ties broken by lowest hue, so the result is deterministic. A pasted list is coloured one name after another in paste order. User-chosen colours count as existing colours and are never changed. |
 | R-7 | Excel rows sort by the instrument list's order (S-2), then section, position, name. |
 | R-8 | Per-player export reuses the Excel row layout, one page per player. Should — follows the first release. |

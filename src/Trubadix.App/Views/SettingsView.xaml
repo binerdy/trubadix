@@ -1,0 +1,166 @@
+<UserControl x:Class="Trubadix.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Trubadix.App.ViewModels"
+             xmlns:converters="using:Trubadix.App.Converters"
+             xmlns:controls="using:Trubadix.App.Controls">
+  <UserControl.Resources>
+    <converters:HexBrushConverter x:Key="Fill" />
+    <DataTemplate x:Key="GoalTemplate" x:DataType="vm:GoalRow">
+      <Grid ColumnSpacing="8" Margin="0,2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <CheckBox IsChecked="{x:Bind IsEnabled, Mode=TwoWay}" MinWidth="0" />
+        <TextBlock Grid.Column="1" Text="{x:Bind Label}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <Button Grid.Column="2" Content="↑" Click="OnGoalUp" Tag="{x:Bind}" />
+        <Button Grid.Column="3" Content="↓" Click="OnGoalDown" Tag="{x:Bind}" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Padding="24" Spacing="16" MaxWidth="960" HorizontalAlignment="Left">
+      <TextBlock x:Uid="SettingsTitle" Style="{StaticResource SectionTitleStyle}" />
+
+      <Border Style="{StaticResource PanelStyle}">
+        <StackPanel Spacing="10">
+          <TextBlock x:Uid="CalendarTitle" FontWeight="SemiBold" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <CalendarDatePicker x:Uid="StartDatePicker" Date="{x:Bind ViewModel.StartDate, Mode=TwoWay}" />
+            <CalendarDatePicker x:Uid="EndDatePicker" Date="{x:Bind ViewModel.EndDate, Mode=TwoWay}" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{x:Bind ViewModel.Weekdays}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="4" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:WeekdayRow">
+                <ToggleButton Content="{x:Bind Label}" IsChecked="{x:Bind IsOn, Mode=TwoWay}" MinWidth="56" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock x:Uid="ExcludedTitle" Style="{StaticResource HintStyle}" />
+          <ItemsControl ItemsSource="{x:Bind ViewModel.ExcludedDates}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <controls:WrapPanel Spacing="6" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <Button Click="OnRemoveExcluded" Tag="{x:Bind}">
+                  <TextBlock Text="{x:Bind}" />
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <CalendarDatePicker Date="{x:Bind ViewModel.NewExcludedDate, Mode=TwoWay}" />
+            <Button x:Uid="AddExcludedButton" Command="{x:Bind ViewModel.AddExcludedDateCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource PanelStyle}">
+        <StackPanel Spacing="10">
+          <TextBlock x:Uid="DayFrameTitle" FontWeight="SemiBold" />
+          <controls:WrapPanel Spacing="12">
+            <NumberBox x:Uid="RoomsBox" Minimum="1" Maximum="30" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.Rooms, Mode=TwoWay}" />
+            <TimePicker x:Uid="StartPicker" Time="{x:Bind ViewModel.Start, Mode=TwoWay}" ClockIdentifier="24HourClock" MinuteIncrement="5" />
+            <NumberBox x:Uid="MorningSessionsBox" Minimum="0" Maximum="12" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.MorningSessions, Mode=TwoWay}" />
+            <NumberBox x:Uid="MorningMinutesBox" Minimum="15" Maximum="240" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.MorningMinutes, Mode=TwoWay}" />
+            <NumberBox x:Uid="LunchMinutesBox" Minimum="0" Maximum="240" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.LunchMinutes, Mode=TwoWay}" />
+            <NumberBox x:Uid="AfternoonSessionsBox" Minimum="0" Maximum="12" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.AfternoonSessions, Mode=TwoWay}" />
+            <NumberBox x:Uid="AfternoonMinutesBox" Minimum="15" Maximum="240" SpinButtonPlacementMode="Compact" Value="{x:Bind ViewModel.AfternoonMinutes, Mode=TwoWay}" />
+          </controls:WrapPanel>
+          <TextBlock x:Uid="BreakHint" Style="{StaticResource HintStyle}" />
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnSpacing="16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Style="{StaticResource PanelStyle}">
+          <StackPanel Spacing="6">
+            <TextBlock x:Uid="DayGoalsTitle" FontWeight="SemiBold" />
+            <TextBlock x:Uid="DayGoalsHint" Style="{StaticResource HintStyle}" />
+            <ItemsControl ItemsSource="{x:Bind ViewModel.DayGoals}" ItemTemplate="{StaticResource GoalTemplate}" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Style="{StaticResource PanelStyle}">
+          <StackPanel Spacing="6">
+            <TextBlock x:Uid="CourseGoalsTitle" FontWeight="SemiBold" />
+            <TextBlock x:Uid="CourseGoalsHint" Style="{StaticResource HintStyle}" />
+            <ItemsControl ItemsSource="{x:Bind ViewModel.CourseGoals}" ItemTemplate="{StaticResource GoalTemplate}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Border Style="{StaticResource PanelStyle}">
+        <StackPanel Spacing="8">
+          <TextBlock x:Uid="InstrumentsTitle" FontWeight="SemiBold" />
+          <TextBlock x:Uid="InstrumentsHint" Style="{StaticResource HintStyle}" />
+          <ItemsControl ItemsSource="{x:Bind ViewModel.Instruments}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:InstrumentRow">
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2">
+                  <TextBox Width="80" Text="{x:Bind Code, Mode=TwoWay}" />
+                  <TextBox Width="200" Text="{x:Bind Label, Mode=TwoWay}" />
+                  <Border Width="24" Height="24" CornerRadius="12" BorderThickness="1" BorderBrush="{ThemeResource PanelBorderBrush}" Background="{x:Bind Color, Mode=OneWay, Converter={StaticResource Fill}}" />
+                  <TextBox Width="100" x:Uid="HexBoxShort" Text="{x:Bind Color, Mode=TwoWay}" />
+                  <Button Content="↑" Click="OnInstrumentUp" Tag="{x:Bind}" />
+                  <Button Content="↓" Click="OnInstrumentDown" Tag="{x:Bind}" />
+                  <Button x:Uid="RemoveSmallButton" Click="OnRemoveInstrument" Tag="{x:Bind}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button x:Uid="AddInstrumentButton" Command="{x:Bind ViewModel.AddInstrumentCommand}" />
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource PanelStyle}">
+        <StackPanel Spacing="8">
+          <TextBlock x:Uid="NumberColorsTitle" FontWeight="SemiBold" />
+          <TextBlock x:Uid="NumberColorsHint" Style="{StaticResource HintStyle}" />
+          <ItemsControl ItemsSource="{x:Bind ViewModel.NumberColors}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:NumberColorRow">
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2">
+                  <Border Width="36" Height="28" CornerRadius="6" Background="{x:Bind Color, Mode=OneWay, Converter={StaticResource Fill}}">
+                    <TextBlock Text="{x:Bind NumberText}" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                  </Border>
+                  <TextBox Width="100" x:Uid="HexBoxShort" Text="{x:Bind Color, Mode=TwoWay}" />
+                  <Button x:Uid="RemoveSmallButton" Click="OnRemoveNumber" Tag="{x:Bind}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox x:Uid="NewNumberBox" Width="120" Text="{x:Bind ViewModel.NewNumber, Mode=TwoWay}" />
+            <Button x:Uid="AddNumberButton" Command="{x:Bind ViewModel.AddNumberColorCommand}" VerticalAlignment="Bottom" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource PanelStyle}">
+        <StackPanel Spacing="10">
+          <TextBlock x:Uid="AppTitle" FontWeight="SemiBold" />
+          <ComboBox x:Uid="LanguageBox" ItemsSource="{x:Bind ViewModel.Languages}" SelectedIndex="{x:Bind ViewModel.LanguageIndex, Mode=TwoWay}" MinWidth="220" />
+          <TextBlock x:Uid="LanguageHint" Style="{StaticResource HintStyle}" />
+          <ToggleSwitch x:Uid="NightlySwitch" IsOn="{x:Bind ViewModel.NightlyUpdates, Mode=TwoWay}" />
+          <TextBlock Text="{x:Bind ViewModel.UpdateStatus}" Style="{StaticResource HintStyle}" />
+          <TextBlock Text="{x:Bind vm:SettingsViewModel.Version}" Style="{StaticResource HintStyle}" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

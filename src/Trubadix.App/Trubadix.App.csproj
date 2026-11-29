@@ -1,0 +1,33 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFramework />
+    <TargetFrameworks>net11.0-desktop</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+    <ApplicationTitle>Trubadix</ApplicationTitle>
+    <ApplicationId>ch.binerdy.trubadix</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationPublisher>binerdy</ApplicationPublisher>
+    <Description>Rehearsal schedules for orchestras and ensemble courses.</Description>
+    <DefaultLanguage>en-GB</DefaultLanguage>
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);PRI257</MSBuildWarningsAsMessages>
+    <GenerateAssemblyVersionAttribute>true</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>true</GenerateAssemblyInformationalVersionAttribute>
+    <UnoFeatures>Mvvm;</UnoFeatures>
+    <ApplicationIcon>Assets\Icons\trubadix.ico</ApplicationIcon>
+    <!-- The LibraryImport source generator emits unsafe marshalling code for the reduced-motion check; Trubadix code has no unsafe blocks. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Uno.Fonts.Inter" />
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
+  <ItemGroup>
+    <AdditionalFiles Remove="$(MSBuildThisFileDirectory)..\..\BannedSymbols.txt" />
+    <AdditionalFiles Include="BannedSymbols.App.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Trubadix.Infrastructure\Trubadix.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

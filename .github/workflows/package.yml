@@ -1,0 +1,153 @@
+name: Package
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+      version:
+        type: string
+        required: true
+      tag:
+        type: string
+        required: true
+      prerelease:
+        type: boolean
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  PACK_ID: Trubadix
+  VPK_VERSION: 1.2.161
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        run: dotnet test --solution Trubadix.slnx -c Release
+
+      - name: Publish
+        run: >
+          dotnet publish src/Trubadix.App/Trubadix.App.csproj -c Release -f net11.0-desktop
+          -r win-x64 --self-contained -p:Version=${{ inputs.version }} -o publish
+
+      - name: Import signing certificate
+        id: signing
+        shell: pwsh
+        env:
+          SIGNING_CERTIFICATE: ${{ secrets.SIGNING_CERTIFICATE }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrEmpty($env:SIGNING_CERTIFICATE)) {
+            Write-Warning "SIGNING_CERTIFICATE is not set; the Windows package will be unsigned."
+            "params=" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          $path = Join-Path $env:RUNNER_TEMP "signing.pfx"
+          [IO.File]::WriteAllBytes($path, [Convert]::FromBase64String($env:SIGNING_CERTIFICATE))
+          "params=/f `"$path`" /p `"$env:SIGNING_PASSWORD`" /fd sha256 /tr http://timestamp.digicert.com /td sha256" >> $env:GITHUB_OUTPUT
+
+      - name: Pack
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SIGN_PARAMS: ${{ steps.signing.outputs.params }}
+        run: |
+          $repo = "${{ github.server_url }}/${{ github.repository }}"
+          dotnet tool install -g vpk --version $env:VPK_VERSION
+          $pre = @()
+          if ("${{ inputs.prerelease }}" -eq "true") { $pre = @("--pre") }
+          vpk download github --repoUrl $repo --token $env:GITHUB_TOKEN --channel win @pre
+          $sign = @()
+          if ($env:SIGN_PARAMS) { $sign = @("--signParams", $env:SIGN_PARAMS) }
+          vpk pack --packId $env:PACK_ID --packVersion "${{ inputs.version }}" --packDir publish --mainExe Trubadix.App.exe `
+            --packTitle Trubadix --icon src/Trubadix.App/Assets/Icons/trubadix.ico --channel win @sign
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: releases-win
+          path: Releases
+
+  macos:
+    strategy:
+      matrix:
+        rid: [osx-arm64, osx-x64]
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        if: matrix.rid == 'osx-arm64'
+        run: dotnet test --solution Trubadix.slnx -c Release
+
+      - name: Publish
+        run: >
+          dotnet publish src/Trubadix.App/Trubadix.App.csproj -c Release -f net11.0-desktop
+          -r ${{ matrix.rid }} --self-contained -p:Version=${{ inputs.version }} -o publish
+
+      # Unsigned on purpose: there is no Apple Developer ID. Velopack still applies the ad-hoc signature Apple Silicon requires.
+      - name: Pack
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          repo="${{ github.server_url }}/${{ github.repository }}"
+          dotnet tool install -g vpk --version "$VPK_VERSION"
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          pre=""
+          if [ "${{ inputs.prerelease }}" = "true" ]; then pre="--pre"; fi
+          vpk download github --repoUrl "$repo" --token "$GITHUB_TOKEN" --channel "${{ matrix.rid }}" $pre
+          vpk pack --packId "$PACK_ID" --packVersion "${{ inputs.version }}" --packDir publish --mainExe Trubadix.App \
+            --packTitle Trubadix --icon src/Trubadix.App/Assets/Icons/trubadix.icns --channel "${{ matrix.rid }}"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: releases-${{ matrix.rid }}
+          path: Releases
+
+  publish:
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: releases-*
+          path: Releases
+          merge-multiple: true
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Upload to GitHub Releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          repo="${{ github.server_url }}/${{ github.repository }}"
+          dotnet tool install -g vpk --version "$VPK_VERSION"
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          pre=""
+          if [ "${{ inputs.prerelease }}" = "true" ]; then pre="--pre"; fi
+          for channel in win osx-arm64 osx-x64; do
+            vpk upload github --repoUrl "$repo" --token "$GITHUB_TOKEN" --channel "$channel" --merge --publish $pre \
+              --releaseName "Trubadix ${{ inputs.version }}" --tag "${{ inputs.tag }}" --targetCommitish "${{ github.sha }}"
+          done

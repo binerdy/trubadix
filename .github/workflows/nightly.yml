@@ -1,0 +1,54 @@
+name: Nightly
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
+      version: ${{ steps.version.outputs.version }}
+      sha: ${{ steps.changes.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: develop
+          fetch-depth: 0
+
+      - name: Skip when develop has not changed in 24 h
+        id: changes
+        shell: pwsh
+        run: |
+          $since = (Get-Date).ToUniversalTime().AddHours(-24).ToString("o")
+          $count = git rev-list --count --since=$since HEAD
+          "changed=$(([int]$count -gt 0 -or '${{ github.event_name }}' -eq 'workflow_dispatch').ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          "sha=$(git rev-parse HEAD)" >> $env:GITHUB_OUTPUT
+
+      - name: Compute version
+        id: version
+        shell: pwsh
+        run: |
+          $v = ./.github/scripts/Get-TrubadixVersion.ps1
+          if ($v.Released) { throw "$($v.Tag) is already released; nightlies would sort below it. Bump <Version> in Directory.Build.props on develop." }
+          "version=$($v.Version)-nightly.${{ github.run_number }}" >> $env:GITHUB_OUTPUT
+
+  package:
+    needs: version
+    if: needs.version.outputs.changed == 'true'
+    uses: ./.github/workflows/package.yml
+    secrets: inherit
+    with:
+      ref: ${{ needs.version.outputs.sha }}
+      version: ${{ needs.version.outputs.version }}
+      tag: v${{ needs.version.outputs.version }}
+      prerelease: true

@@ -1,0 +1,661 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AbsencesTitle.Text" xml:space="preserve">
+    <value>Absences</value>
+  </data>
+  <data name="AbsentPlayerBox.Header" xml:space="preserve">
+    <value>Player</value>
+  </data>
+  <data name="AbsentPlayerBox.PlaceholderText" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="AcceptButton.Content" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="ActivityBox.PlaceholderText" xml:space="preserve">
+    <value>Self-study, coaching, sectional…</value>
+  </data>
+  <data name="AddAbsenceButton.Content" xml:space="preserve">
+    <value>Add absence</value>
+  </data>
+  <data name="AddButton.Content" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="AddCancellationButton.Content" xml:space="preserve">
+    <value>Cancel for this day</value>
+  </data>
+  <data name="AddExcludedButton.Content" xml:space="preserve">
+    <value>Add day off</value>
+  </data>
+  <data name="AddInstrumentButton.Content" xml:space="preserve">
+    <value>Add instrument</value>
+  </data>
+  <data name="AddNamesBox.PlaceholderText" xml:space="preserve">
+    <value>Type a name, or paste a column from Excel</value>
+  </data>
+  <data name="AddNumberButton.Content" xml:space="preserve">
+    <value>Add colour</value>
+  </data>
+  <data name="AfternoonMinutesBox.Header" xml:space="preserve">
+    <value>Minutes (afternoon)</value>
+  </data>
+  <data name="AfternoonSessionsBox.Header" xml:space="preserve">
+    <value>Afternoon sessions</value>
+  </data>
+  <data name="AppTitle.Text" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="ApplyCourseButton.Content" xml:space="preserve">
+    <value>Use this schedule</value>
+  </data>
+  <data name="BottleneckCapacityFormat" xml:space="preserve">
+    <value>{0} sessions are needed, but the rooms hold only {1}.</value>
+  </data>
+  <data name="BottleneckConcertFormat" xml:space="preserve">
+    <value>{0}: its concert is already over.</value>
+  </data>
+  <data name="BottleneckConflictsFormat" xml:space="preserve">
+    <value>{0} clashes with other pieces that share its players.</value>
+  </data>
+  <data name="BottleneckOverbookedFormat" xml:space="preserve">
+    <value>{0} plays in pieces needing {1} sessions, but is available for only {2}.</value>
+  </data>
+  <data name="BottleneckUnavailableFormat" xml:space="preserve">
+    <value>{0}: someone in it is absent in every session.</value>
+  </data>
+  <data name="BreakHint.Text" xml:space="preserve">
+    <value>Every session ends with a 10-minute break, included in its length.</value>
+  </data>
+  <data name="CalendarTitle.Text" xml:space="preserve">
+    <value>Course dates</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CancellationsTitle.Text" xml:space="preserve">
+    <value>Cancelled pieces</value>
+  </data>
+  <data name="CancelledPieceBox.Header" xml:space="preserve">
+    <value>Piece</value>
+  </data>
+  <data name="CancelledPieceBox.PlaceholderText" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="ChangesFormat" xml:space="preserve">
+    <value>{0} changes</value>
+  </data>
+  <data name="ChangesFormatOne" xml:space="preserve">
+    <value>{0} change</value>
+  </data>
+  <data name="ChangesHint.Text" xml:space="preserve">
+    <value>Record what changed, then go to Day and choose “Re-schedule after changes”.</value>
+  </data>
+  <data name="ChoiceDetailFormat" xml:space="preserve">
+    <value>Players: {0} · still open: {1}</value>
+  </data>
+  <data name="ChoosePiecesTitle.Text" xml:space="preserve">
+    <value>Pieces for this day</value>
+  </data>
+  <data name="ClearButton.Content" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ClearDayButton.Content" xml:space="preserve">
+    <value>Clear day…</value>
+  </data>
+  <data name="ClearDayConfirm" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ClearDayMessage" xml:space="preserve">
+    <value>Remove every rehearsal and lock from {0}?</value>
+  </data>
+  <data name="ClearDayTitle" xml:space="preserve">
+    <value>Clear day</value>
+  </data>
+  <data name="ColourLabel.Text" xml:space="preserve">
+    <value>Colour</value>
+  </data>
+  <data name="ConcertDatePicker.Header" xml:space="preserve">
+    <value>Concert date</value>
+  </data>
+  <data name="CourseCancelled" xml:space="preserve">
+    <value>Stopped early — this is the best schedule found so far.</value>
+  </data>
+  <data name="CourseDaySummaryFormat" xml:space="preserve">
+    <value>{0} rehearsals · {1} waiting gaps</value>
+  </data>
+  <data name="CourseGoalDenserBeforeConcert" xml:space="preserve">
+    <value>More sessions closer to the concert</value>
+  </data>
+  <data name="CourseGoalEvenPlayerLoad" xml:space="preserve">
+    <value>Even rehearsal load per player and day</value>
+  </data>
+  <data name="CourseGoalMinimalChangesFromPrior" xml:space="preserve">
+    <value>Fewest changes to the existing schedule</value>
+  </data>
+  <data name="CourseGoalSpreadEvenly" xml:space="preserve">
+    <value>Spread each piece's sessions evenly</value>
+  </data>
+  <data name="CourseGoalsHint.Text" xml:space="preserve">
+    <value>Used when spreading sessions over days. Within each day, the day goals apply.</value>
+  </data>
+  <data name="CourseGoalsTitle.Text" xml:space="preserve">
+    <value>Goals for a course or week</value>
+  </data>
+  <data name="CourseProgressFormat" xml:space="preserve">
+    <value>Checking {0} (round {1}) · {2} of about {3} steps</value>
+  </data>
+  <data name="CourseStarting" xml:space="preserve">
+    <value>Starting…</value>
+  </data>
+  <data name="CourseTitle.Text" xml:space="preserve">
+    <value>Schedule the course or a week</value>
+  </data>
+  <data name="DayFrameTitle.Text" xml:space="preserve">
+    <value>A usual day</value>
+  </data>
+  <data name="DayGoalsHint.Text" xml:space="preserve">
+    <value>Placing as many sessions as possible always comes first. Then the ticked goals, top to bottom.</value>
+  </data>
+  <data name="DayGoalsTitle.Text" xml:space="preserve">
+    <value>Goals for a day</value>
+  </data>
+  <data name="DayLockSwitch.OffContent" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="DayLockSwitch.OnContent" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="DayLocksHint.Text" xml:space="preserve">
+    <value>A locked day is never re-scheduled. Past days are never changed.</value>
+  </data>
+  <data name="DayLocksTitle.Text" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="DiscardButton.Content" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="EndDatePicker.Header" xml:space="preserve">
+    <value>Last day</value>
+  </data>
+  <data name="ExcelFileType" xml:space="preserve">
+    <value>Excel workbook</value>
+  </data>
+  <data name="ExcludedTitle.Text" xml:space="preserve">
+    <value>Days off (click to remove)</value>
+  </data>
+  <data name="ExportActivity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="ExportCourseButton.Content" xml:space="preserve">
+    <value>Export course to Excel…</value>
+  </data>
+  <data name="ExportDayButton.Content" xml:space="preserve">
+    <value>Export to Excel…</value>
+  </data>
+  <data name="ExportFailedTitle" xml:space="preserve">
+    <value>Could not export</value>
+  </data>
+  <data name="ExportFreePlayers" xml:space="preserve">
+    <value>Free players</value>
+  </data>
+  <data name="ExportInstrument" xml:space="preserve">
+    <value>Instrument</value>
+  </data>
+  <data name="ExportNoRehearsal" xml:space="preserve">
+    <value>no rehearsal</value>
+  </data>
+  <data name="ExportPiece" xml:space="preserve">
+    <value>Piece</value>
+  </data>
+  <data name="ExportPlayer" xml:space="preserve">
+    <value>Player</value>
+  </data>
+  <data name="ExportPosition" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="ExportRoom" xml:space="preserve">
+    <value>Room</value>
+  </data>
+  <data name="ExportSection" xml:space="preserve">
+    <value>Section</value>
+  </data>
+  <data name="ExportSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="ExportTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="ExportUnscheduled" xml:space="preserve">
+    <value>Not scheduled</value>
+  </data>
+  <data name="FitsTooLabel.Text" xml:space="preserve">
+    <value>These would fit in too:</value>
+  </data>
+  <data name="FlaggedNoteFormat" xml:space="preserve">
+    <value>{0} is now playing; their note “{1}” needs a look.</value>
+  </data>
+  <data name="FreePlayersExpander.Header" xml:space="preserve">
+    <value>Free players and activities</value>
+  </data>
+  <data name="FromPicker.Header" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="GoalFewestIdleSessions" xml:space="preserve">
+    <value>Fewest free sessions for players who rehearse that day</value>
+  </data>
+  <data name="GoalFewestSessionsUsed" xml:space="preserve">
+    <value>Fewest sessions used (shorter day)</value>
+  </data>
+  <data name="GoalFewestWaitingGaps" xml:space="preserve">
+    <value>Fewest waiting gaps for players</value>
+  </data>
+  <data name="GoalMinimalChangesFromPrior" xml:space="preserve">
+    <value>Fewest changes to the existing schedule</value>
+  </data>
+  <data name="GoalPreferBackToBackRepeats" xml:space="preserve">
+    <value>Repeated sessions of a piece back to back</value>
+  </data>
+  <data name="GridHint" xml:space="preserve">
+    <value>Tick a box to put a player in a piece. Seats are set in Pieces or Players.</value>
+  </data>
+  <data name="GridTitle" xml:space="preserve">
+    <value>Who plays what</value>
+  </data>
+  <data name="HexBox.Header" xml:space="preserve">
+    <value>Colour code</value>
+  </data>
+  <data name="HexBoxShort.PlaceholderText" xml:space="preserve">
+    <value>#rrggbb</value>
+  </data>
+  <data name="ImportedPrototype" xml:space="preserve">
+    <value>Imported from the web Rehearsal Planner. Save it as a Trubadix project to keep it.</value>
+  </data>
+  <data name="InstrumentBox.PlaceholderText" xml:space="preserve">
+    <value>Instrument</value>
+  </data>
+  <data name="InstrumentsHint.Text" xml:space="preserve">
+    <value>The order here is the order in the Excel export.</value>
+  </data>
+  <data name="InstrumentsTitle.Text" xml:space="preserve">
+    <value>Instruments</value>
+  </data>
+  <data name="IntoSessionFormat" xml:space="preserve">
+    <value>at {0}</value>
+  </data>
+  <data name="InvalidWindowMessage" xml:space="preserve">
+    <value>The end must be after the start.</value>
+  </data>
+  <data name="InvalidWindowTitle" xml:space="preserve">
+    <value>Check the times</value>
+  </data>
+  <data name="LanguageBox.Header" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageHint.Text" xml:space="preserve">
+    <value>A new language takes effect after restarting Trubadix.</value>
+  </data>
+  <data name="LanguageSystem" xml:space="preserve">
+    <value>As the system</value>
+  </data>
+  <data name="LastCheckFailedFormat" xml:space="preserve">
+    <value>Last update check: {0} — failed: {1}</value>
+  </data>
+  <data name="LastCheckFormat" xml:space="preserve">
+    <value>Last update check: {0}</value>
+  </data>
+  <data name="LoadIssuesFormat" xml:space="preserve">
+    <value>{0} entries could not be used and were left out: {1}.</value>
+  </data>
+  <data name="LockDaySwitch.Header" xml:space="preserve">
+    <value>Lock day</value>
+  </data>
+  <data name="LockDaySwitch.OffContent" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="LockDaySwitch.OnContent" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="LockReleasedAbsenceFormat" xml:space="preserve">
+    <value>{0}: a lock was released because a player is absent at that time.</value>
+  </data>
+  <data name="LockReleasedCancelledFormat" xml:space="preserve">
+    <value>{0} is cancelled on this day; its locks were released.</value>
+  </data>
+  <data name="LockedDayMessage" xml:space="preserve">
+    <value>Unlock the day before scheduling it again.</value>
+  </data>
+  <data name="LockedDayTitle" xml:space="preserve">
+    <value>This day is locked</value>
+  </data>
+  <data name="LunchMinutesBox.Header" xml:space="preserve">
+    <value>Lunch (minutes)</value>
+  </data>
+  <data name="MaxPerDayBox.Header" xml:space="preserve">
+    <value>At most per day</value>
+  </data>
+  <data name="MissingSeatsFormat" xml:space="preserve">
+    <value>{0} seats incomplete</value>
+  </data>
+  <data name="MissingSeatsFormatOne" xml:space="preserve">
+    <value>{0} seat incomplete</value>
+  </data>
+  <data name="MorningMinutesBox.Header" xml:space="preserve">
+    <value>Minutes (morning)</value>
+  </data>
+  <data name="MorningSessionsBox.Header" xml:space="preserve">
+    <value>Morning sessions</value>
+  </data>
+  <data name="NavChanges.Content" xml:space="preserve">
+    <value>Changes</value>
+  </data>
+  <data name="NavCourse.Content" xml:space="preserve">
+    <value>Course &amp; week</value>
+  </data>
+  <data name="NavDay.Content" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="NavGrid.Content" xml:space="preserve">
+    <value>Who plays what</value>
+  </data>
+  <data name="NavPieces.Content" xml:space="preserve">
+    <value>Pieces</value>
+  </data>
+  <data name="NavPlayers.Content" xml:space="preserve">
+    <value>Players</value>
+  </data>
+  <data name="NavSettings.Content" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="NeededHeader.Text" xml:space="preserve">
+    <value>Needed</value>
+  </data>
+  <data name="NeverChecked" xml:space="preserve">
+    <value>Not checked for updates yet.</value>
+  </data>
+  <data name="NewButton.Content" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="NewInstrument" xml:space="preserve">
+    <value>new instrument</value>
+  </data>
+  <data name="NewNumberBox.Header" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="NewProjectName" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="NightlySwitch.Header" xml:space="preserve">
+    <value>Nightly builds</value>
+  </data>
+  <data name="NightlySwitch.OffContent" xml:space="preserve">
+    <value>Stable only</value>
+  </data>
+  <data name="NightlySwitch.OnContent" xml:space="preserve">
+    <value>Receive</value>
+  </data>
+  <data name="NoCalendarHint.Text" xml:space="preserve">
+    <value>Set the course dates in Settings first.</value>
+  </data>
+  <data name="NoCalendarMessage" xml:space="preserve">
+    <value>Set the start and end date and the rehearsal days in Settings.</value>
+  </data>
+  <data name="NoCalendarTitle" xml:space="preserve">
+    <value>No course dates</value>
+  </data>
+  <data name="NoPlayersFormat" xml:space="preserve">
+    <value>{0} has no players yet and was left out.</value>
+  </data>
+  <data name="NoWaiting" xml:space="preserve">
+    <value>no waiting gaps</value>
+  </data>
+  <data name="NoteBox.Header" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="NoteBox.PlaceholderText" xml:space="preserve">
+    <value>Lesson, ill, forgot music…</value>
+  </data>
+  <data name="NothingSelectedMessage" xml:space="preserve">
+    <value>Tick the pieces to rehearse on this day.</value>
+  </data>
+  <data name="NothingSelectedTitle" xml:space="preserve">
+    <value>No pieces chosen</value>
+  </data>
+  <data name="NumberColorsHint.Text" xml:space="preserve">
+    <value>A number has one colour everywhere, as a section and as a position.</value>
+  </data>
+  <data name="NumberColorsTitle.Text" xml:space="preserve">
+    <value>Number colours</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="OpenButton.Content" xml:space="preserve">
+    <value>Open…</value>
+  </data>
+  <data name="OpenFailedFormat" xml:space="preserve">
+    <value>Could not open {0}: {1}</value>
+  </data>
+  <data name="OverrideSwitch.Header" xml:space="preserve">
+    <value>This day is different</value>
+  </data>
+  <data name="OverrideSwitch.OffContent" xml:space="preserve">
+    <value>As usual</value>
+  </data>
+  <data name="OverrideSwitch.OnContent" xml:space="preserve">
+    <value>Own frame</value>
+  </data>
+  <data name="OverviewTitle.Text" xml:space="preserve">
+    <value>Sessions per piece</value>
+  </data>
+  <data name="OwedHeader.Text" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="PieceCountFormat" xml:space="preserve">
+    <value>{0} pieces</value>
+  </data>
+  <data name="PieceCountFormatOne" xml:space="preserve">
+    <value>{0} piece</value>
+  </data>
+  <data name="PieceSeatsHint.Text" xml:space="preserve">
+    <value>Tick the players of this piece, and set each seat: instrument, section and position.</value>
+  </data>
+  <data name="PieceSummaryFormat" xml:space="preserve">
+    <value>Players: {0} · sessions: {1} · per day: at most {2}</value>
+  </data>
+  <data name="PiecesTitle.Text" xml:space="preserve">
+    <value>Pieces</value>
+  </data>
+  <data name="PinToggle.Content" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="PlayerSeatsHint.Text" xml:space="preserve">
+    <value>Tick the pieces this player plays in, and set their seat for each piece.</value>
+  </data>
+  <data name="PlayersTitle.Text" xml:space="preserve">
+    <value>Players</value>
+  </data>
+  <data name="PositionBox.PlaceholderText" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="ProjectFileType" xml:space="preserve">
+    <value>Trubadix project</value>
+  </data>
+  <data name="ProjectNameBox.PlaceholderText" xml:space="preserve">
+    <value>Project name</value>
+  </data>
+  <data name="ProposalWhereFormat" xml:space="preserve">
+    <value>{0}, {1}, room {2}</value>
+  </data>
+  <data name="ProposalsTitle.Text" xml:space="preserve">
+    <value>Sessions still owed — proposed slots</value>
+  </data>
+  <data name="RecentTitle.Text" xml:space="preserve">
+    <value>Recent projects</value>
+  </data>
+  <data name="RehearsalsFormat" xml:space="preserve">
+    <value>{0} rehearsals</value>
+  </data>
+  <data name="RehearsalsFormatOne" xml:space="preserve">
+    <value>{0} rehearsal</value>
+  </data>
+  <data name="RejectButton.Content" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="RemoveButton.Content" xml:space="preserve">
+    <value>Remove…</value>
+  </data>
+  <data name="RemoveChangeButton.Content" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="RemovePieceMessage" xml:space="preserve">
+    <value>Remove {0}? Its parts and every scheduled session, lock and cancellation are removed too.</value>
+  </data>
+  <data name="RemovePieceTitle" xml:space="preserve">
+    <value>Remove piece</value>
+  </data>
+  <data name="RemovePlayerMessage" xml:space="preserve">
+    <value>Remove {0}? Their parts, seats, absences and activity notes are removed too.</value>
+  </data>
+  <data name="RemovePlayerTitle" xml:space="preserve">
+    <value>Remove player</value>
+  </data>
+  <data name="RemoveSmallButton.Content" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="RepairDayButton.Content" xml:space="preserve">
+    <value>Re-schedule after changes</value>
+  </data>
+  <data name="RestartNowButton.Content" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="RoomLabel.Text" xml:space="preserve">
+    <value>Room</value>
+  </data>
+  <data name="RoomsBox.Header" xml:space="preserve">
+    <value>Rooms</value>
+  </data>
+  <data name="RunCourseButton.Content" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SaveAsButton.Content" xml:space="preserve">
+    <value>Save as…</value>
+  </data>
+  <data name="SaveDirty" xml:space="preserve">
+    <value>Save •</value>
+  </data>
+  <data name="SaveFailedTitle" xml:space="preserve">
+    <value>Could not save</value>
+  </data>
+  <data name="ScheduleDayButton.Content" xml:space="preserve">
+    <value>Schedule the day</value>
+  </data>
+  <data name="ScheduleSummaryFormat" xml:space="preserve">
+    <value>{0} rehearsals in {1} sessions</value>
+  </data>
+  <data name="ScheduledHeader.Text" xml:space="preserve">
+    <value>Planned</value>
+  </data>
+  <data name="SeatTakenFormat" xml:space="preserve">
+    <value>This seat is already taken by {0}.</value>
+  </data>
+  <data name="SectionBox.PlaceholderText" xml:space="preserve">
+    <value>Section</value>
+  </data>
+  <data name="SelectAllButton.Content" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="SelectNoneButton.Content" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="SessionTitleFormat" xml:space="preserve">
+    <value>Session {0} · {1}–{2}</value>
+  </data>
+  <data name="SessionsUsedFormat" xml:space="preserve">
+    <value>{0} sessions</value>
+  </data>
+  <data name="SessionsUsedFormatOne" xml:space="preserve">
+    <value>{0} session</value>
+  </data>
+  <data name="SettingsTitle.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="ShortfallFormat" xml:space="preserve">
+    <value>{0}: {1} sessions do not fit. {2}</value>
+  </data>
+  <data name="StartDatePicker.Header" xml:space="preserve">
+    <value>First day</value>
+  </data>
+  <data name="StartPicker.Header" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="SuggestionTitleFormat" xml:space="preserve">
+    <value>Suggestion {0}</value>
+  </data>
+  <data name="TimelinesTitle.Text" xml:space="preserve">
+    <value>Each player's day</value>
+  </data>
+  <data name="ToPicker.Header" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="TotalSessionsBox.Header" xml:space="preserve">
+    <value>Sessions in the course</value>
+  </data>
+  <data name="TryAgainButton.Content" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="UnplacedFormat" xml:space="preserve">
+    <value>{0} not placed</value>
+  </data>
+  <data name="UnplacedLabel.Text" xml:space="preserve">
+    <value>Not placed:</value>
+  </data>
+  <data name="UnsavedMessage" xml:space="preserve">
+    <value>“{0}” has changes that are not saved yet.</value>
+  </data>
+  <data name="UnsavedTitle" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="UpdateReadyFormat" xml:space="preserve">
+    <value>Trubadix {0} is ready and will be installed when you close Trubadix.</value>
+  </data>
+  <data name="UseSuggestionButton.Content" xml:space="preserve">
+    <value>Use this</value>
+  </data>
+  <data name="Waiting" xml:space="preserve">
+    <value>waiting</value>
+  </data>
+  <data name="WaitingGapsFormat" xml:space="preserve">
+    <value>{0} waiting gaps</value>
+  </data>
+  <data name="WaitingGapsFormatOne" xml:space="preserve">
+    <value>{0} waiting gap</value>
+  </data>
+  <data name="WeekFormat" xml:space="preserve">
+    <value>Week {0} ({1} – {2})</value>
+  </data>
+  <data name="WelcomeHint.Text" xml:space="preserve">
+    <value>Start a new project, or open one you saved. Files from the web Rehearsal Planner open too.</value>
+  </data>
+  <data name="WelcomeTitle.Text" xml:space="preserve">
+    <value>Plan rehearsals that fit everyone</value>
+  </data>
+  <data name="WholeCourse" xml:space="preserve">
+    <value>Whole course</value>
+  </data>
+</root>

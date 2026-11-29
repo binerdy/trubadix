@@ -10,6 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageVersion Include="DocumentFormat.OpenXml" Version="3.5.1" />
+    <PackageVersion Include="Uno.Fonts.Inter" Version="2.10.1" />
     <PackageVersion Include="Velopack" Version="1.2.161" />
   </ItemGroup>
   <ItemGroup Label="Tests">

@@ -15,12 +15,17 @@
   <Folder Name="/src/">
     <Project Path="src/Trubadix.Core/Trubadix.Core.csproj" />
     <Project Path="src/Trubadix.Infrastructure/Trubadix.Infrastructure.csproj" />
+    <Project Path="src/Trubadix.App/Trubadix.App.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Trubadix.ApiTests/Trubadix.ApiTests.csproj" />
   </Folder>
   <Folder Name="/.github/">
     <File Path=".github/workflows/ci.yml" />
+    <File Path=".github/workflows/nightly.yml" />
+    <File Path=".github/workflows/package.yml" />
+    <File Path=".github/workflows/release.yml" />
+    <File Path=".github/scripts/Get-TrubadixVersion.ps1" />
   </Folder>
   <Folder Name="/docs/">
     <File Path="docs/business-specification.md" />

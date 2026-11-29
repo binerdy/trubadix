@@ -98,3 +98,8 @@ dotnet_diagnostic.CA1819.severity = none
 # OpenXml builds documents through params-array constructors and Append overloads; every call matches S3220.
 [src/Trubadix.Infrastructure/Export/**.cs]
 dotnet_diagnostic.S3220.severity = none
+
+[src/Trubadix.App/**.cs]
+# CommunityToolkit.Mvvm generates camelCase backing fields next to PascalCase commands.
+dotnet_diagnostic.CA1708.severity = none
+
