@@ -41,12 +41,13 @@ public sealed class StorageTests
     [Theory]
     [InlineData("Summer course", "Summer course.trubadix.json")]
     [InlineData("a/b:c", "a_b_c.trubadix.json")]
+    [InlineData("Proben <Sommer>?", "Proben _Sommer__.trubadix.json")]
     [InlineData("   ", "project.trubadix.json")]
     public void FileNamesAreSafe(string projectName, string expected)
     {
         var name = ProjectFileStore.FileNameFor(projectName);
 
-        Assert.Equal(expected.Replace(':', Path.GetInvalidFileNameChars().Contains(':') ? '_' : ':'), name);
+        Assert.Equal(expected, name);
     }
 
     [Fact]

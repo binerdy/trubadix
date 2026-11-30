@@ -11,10 +11,12 @@ public sealed class ProjectFileStore(TimeProvider time)
     public const string BackupFolder = ".trubadix-backups";
     public const int KeptBackups = 20;
 
+    // Project files are copied between Windows and macOS, so names avoid what either system refuses, not only the local one.
+    private const string UnsafeInFileNames = @"<>:""/\|?*";
+
     public static string FileNameFor(string projectName)
     {
-        var invalid = Path.GetInvalidFileNameChars();
-        var safe = new string([.. projectName.Select(c => invalid.Contains(c) ? '_' : c)]).Trim();
+        var safe = new string([.. projectName.Select(c => char.IsControl(c) || UnsafeInFileNames.Contains(c, StringComparison.Ordinal) ? '_' : c)]).Trim().TrimEnd('.');
         return (safe.Length == 0 ? "project" : safe) + Extension;
     }
 
