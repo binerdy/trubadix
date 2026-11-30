@@ -27,6 +27,19 @@
     <File Path=".github/workflows/release.yml" />
     <File Path=".github/scripts/Get-TrubadixVersion.ps1" />
   </Folder>
+  <Folder Name="/openspec/">
+    <File Path="openspec/project.md" />
+    <File Path="openspec/specs/app-shell/spec.md" />
+    <File Path="openspec/specs/colours/spec.md" />
+    <File Path="openspec/specs/course-scheduling/spec.md" />
+    <File Path="openspec/specs/daily-changes/spec.md" />
+    <File Path="openspec/specs/day-scheduling/spec.md" />
+    <File Path="openspec/specs/players-and-pieces/spec.md" />
+    <File Path="openspec/specs/project-files/spec.md" />
+    <File Path="openspec/specs/release-pipeline/spec.md" />
+    <File Path="openspec/specs/review-and-export/spec.md" />
+    <File Path="openspec/specs/seats/spec.md" />
+  </Folder>
   <Folder Name="/docs/">
     <File Path="docs/business-specification.md" />
     <File Path="docs/technical-specification.md" />
